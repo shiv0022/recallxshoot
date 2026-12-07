@@ -1,8 +1,16 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Search, Clock, ArrowUpRight, BookOpen } from 'lucide-react';
 import { articlesList } from '../data/siteData';
 import { ArticleModal } from '../components/ArticleModal';
 import { CtaBanner } from '../components/CtaBanner';
+import {
+  CINEMA_EASE,
+  MaskLine,
+  Reveal,
+  LineDraw,
+  AnimatedTabs,
+} from '../components/MotionPrimitives';
 
 const articleCategories = [
   'All Articles',
@@ -35,7 +43,6 @@ export function ArticlesPage() {
 
   return (
     <div className="pt-20">
-      {/* Intro */}
       <section className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pt-24">
         <div className="flex items-center gap-3">
           <span className="font-mono-tech text-xs font-semibold text-[#7c8781]">06</span>
@@ -45,37 +52,29 @@ export function ArticlesPage() {
         </div>
 
         <h1 className="font-display mt-5 max-w-4xl text-4xl font-bold leading-[1.0] text-[#f4f6f5] sm:text-6xl lg:text-7xl">
-          Craft notes, insights &amp; lessons from set.
+          <MaskLine>Craft notes &amp; lessons</MaskLine>
+          <MaskLine delay={0.12} className="text-[#14f14c]">
+            from behind the lens.
+          </MaskLine>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#a3aca7] sm:text-lg">
-          Perspectives from Chaudhary, Abhishek Mishra, and the SHOOTIX crew on commercial cinematography, creator production systems, lighting physics, and brand storytelling since 2021.
-        </p>
-        <div className="mt-10 h-px w-full bg-white/10" />
+        <Reveal delay={0.18}>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#a3aca7] sm:text-lg">
+            Perspectives on cinematography, creator systems, and brand storytelling.
+          </p>
+        </Reveal>
+        <LineDraw className="mt-10" />
       </section>
 
-      {/* Filter & Search Bar */}
       <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
         <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap gap-2">
-            {articleCategories.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-md px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
-                    active
-                      ? 'bg-[#14f14c] text-[#050606]'
-                      : 'border border-white/12 bg-white/[0.03] text-[#a3aca7] hover:text-[#f4f6f5]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
+          <AnimatedTabs
+            tabs={articleCategories}
+            activeTab={selectedCategory}
+            onChange={setSelectedCategory}
+            layoutId="articles-filter-pill"
+            ariaLabel="Filter articles by category"
+          />
 
           <div className="relative w-full lg:w-72">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7c8781]" />
@@ -83,7 +82,7 @@ export function ArticlesPage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search articles or authors..."
+              placeholder="Search articles..."
               aria-label="Search articles"
               className="w-full rounded-lg border border-white/15 bg-[#0b0e0c] py-2.5 pl-10 pr-4 text-sm text-[#f4f6f5] placeholder-[#6b7570] transition focus:border-[#14f14c] focus:outline-none"
             />
@@ -94,11 +93,8 @@ export function ArticlesPage() {
           <div className="rounded-2xl border border-white/10 bg-[#0b0e0c] p-12 text-center">
             <BookOpen className="mx-auto h-8 w-8 text-[#14f14c]" />
             <h2 className="font-display mt-4 text-xl font-bold text-[#f4f6f5]">
-              No matching articles found
+              No matching articles
             </h2>
-            <p className="mt-2 text-sm text-[#9aa39e]">
-              Try resetting your category filter or search keyword.
-            </p>
             <button
               type="button"
               onClick={() => {
@@ -112,34 +108,38 @@ export function ArticlesPage() {
           </div>
         ) : (
           <div className="space-y-10">
-            {/* Featured Lead Article */}
             {featured && (
-              <article className="group overflow-hidden rounded-3xl border border-white/10 bg-[#0b0e0c] transition-all duration-300 hover:border-[#14f14c]/45">
+              <motion.article
+                layout
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.48, ease: CINEMA_EASE }}
+                whileHover={{ y: -4 }}
+                className="group overflow-hidden rounded-3xl border border-white/10 bg-[#0b0e0c] transition-colors duration-300 hover:border-[#14f14c]/45"
+              >
                 <div className="grid lg:grid-cols-[1.15fr_1fr]">
                   <button
                     type="button"
                     onClick={() => setActiveArticle(featured)}
-                    className="relative aspect-[16/10] w-full overflow-hidden text-left lg:aspect-auto lg:min-h-[380px] cursor-pointer"
+                    className="relative aspect-[16/10] w-full overflow-hidden text-left lg:aspect-auto lg:min-h-[360px] cursor-pointer"
                   >
                     <img
                       src={featured.coverImage}
                       alt={featured.title}
-                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                     <span className="font-mono-tech absolute left-5 top-5 rounded border border-[#14f14c]/40 bg-black/80 px-3 py-1 text-[11px] font-semibold tracking-widest text-[#14f14c] uppercase">
-                      Featured Essay
+                      Featured
                     </span>
                   </button>
 
                   <div className="flex flex-col justify-between p-7 sm:p-10">
                     <div className="space-y-4">
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#9aa39e]">
+                      <div className="flex items-center gap-3 text-xs text-[#9aa39e]">
                         <span className="font-mono-tech font-bold text-[#14f14c] uppercase">
                           {featured.category}
                         </span>
-                        <span>·</span>
-                        <span>{featured.date}</span>
                         <span>·</span>
                         <span className="inline-flex items-center gap-1">
                           <Clock className="h-3.5 w-3.5 text-[#14f14c]" />
@@ -151,18 +151,15 @@ export function ArticlesPage() {
                         {featured.title}
                       </h2>
 
-                      <p className="text-sm leading-relaxed text-[#a3aca7] sm:text-base">
+                      <p className="text-sm leading-relaxed text-[#a3aca7]">
                         {featured.excerpt}
                       </p>
                     </div>
 
                     <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                      <div>
-                        <div className="text-sm font-semibold text-[#f4f6f5]">
-                          {featured.author}
-                        </div>
-                        <div className="text-xs text-[#7c8781]">{featured.authorRole}</div>
-                      </div>
+                      <span className="text-sm font-semibold text-[#f4f6f5]">
+                        {featured.author}
+                      </span>
 
                       <button
                         type="button"
@@ -175,16 +172,20 @@ export function ArticlesPage() {
                     </div>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             )}
 
-            {/* Remaining Articles Grid */}
             {rest.length > 0 && (
-              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              <motion.div layout className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {rest.map((article) => (
-                  <article
+                  <motion.article
+                    layout
                     key={article.id}
-                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e0c] transition-all duration-300 hover:border-[#14f14c]/45"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, ease: CINEMA_EASE }}
+                    whileHover={{ y: -4 }}
+                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e0c] transition-colors duration-300 hover:border-[#14f14c]/45"
                   >
                     <div>
                       <button
@@ -195,7 +196,7 @@ export function ArticlesPage() {
                         <img
                           src={article.coverImage}
                           alt={article.title}
-                          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e0c] via-transparent to-transparent" />
                       </button>
@@ -205,10 +206,7 @@ export function ArticlesPage() {
                           <span className="font-mono-tech font-bold text-[#14f14c] uppercase">
                             {article.category}
                           </span>
-                          <span className="inline-flex items-center gap-1">
-                            <Clock className="h-3 w-3 text-[#14f14c]" />
-                            {article.readTime}
-                          </span>
+                          <span>{article.readTime}</span>
                         </div>
 
                         <h3 className="font-display text-xl font-bold leading-snug text-[#f4f6f5] transition-colors group-hover:text-[#14f14c]">
@@ -221,7 +219,7 @@ export function ArticlesPage() {
                           </button>
                         </h3>
 
-                        <p className="line-clamp-3 text-sm leading-relaxed text-[#9aa39e]">
+                        <p className="line-clamp-2 text-sm leading-relaxed text-[#9aa39e]">
                           {article.excerpt}
                         </p>
                       </div>
@@ -240,9 +238,9 @@ export function ArticlesPage() {
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                  </article>
+                  </motion.article>
                 ))}
-              </div>
+              </motion.div>
             )}
           </div>
         )}

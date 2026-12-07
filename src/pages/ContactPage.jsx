@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, ArrowUpRight, Film, MapPin, Calendar } from 'lucide-react';
+import { CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { projectTypes } from '../data/siteData';
+import { MaskLine, Reveal, LineDraw } from '../components/MotionPrimitives';
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
@@ -54,7 +55,6 @@ export function ContactPage() {
 
   return (
     <div className="pt-20">
-      {/* Intro */}
       <section className="mx-auto max-w-7xl px-5 pb-12 pt-16 sm:px-8 sm:pt-24">
         <div className="flex items-center gap-3">
           <span className="font-mono-tech text-xs font-semibold text-[#7c8781]">07</span>
@@ -64,65 +64,35 @@ export function ContactPage() {
         </div>
 
         <h1 className="font-display mt-5 max-w-4xl text-4xl font-bold leading-[1.0] text-[#f4f6f5] sm:text-6xl lg:text-7xl">
-          Let&apos;s make your next project unforgettable.
+          <MaskLine>Let&apos;s make your next</MaskLine>
+          <MaskLine delay={0.12} className="text-[#14f14c]">
+            project unforgettable.
+          </MaskLine>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#a3aca7] sm:text-lg">
-          Share the initial details of your brief and Chaudhary &amp; Abhishek Mishra&apos;s production team will respond with next steps, crew scope, and timeline options.
-        </p>
-        <div className="mt-10 h-px w-full bg-white/10" />
+        <Reveal delay={0.18}>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#a3aca7] sm:text-lg">
+            Share the first details of your idea and the SHOOTIX team will take it from there.
+          </p>
+        </Reveal>
+        <LineDraw className="mt-10" />
       </section>
 
-      {/* Contact Layout */}
       <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          {/* Left Aside */}
-          <aside className="space-y-8">
-            <div className="space-y-4">
-              <span className="font-mono-tech text-xs font-semibold tracking-[0.2em] text-[#14f14c] uppercase">
-                A good story starts somewhere
-              </span>
-              <h2 className="font-display text-3xl font-bold text-[#f4f6f5]">
-                Tell us what you&apos;re making.
-              </h2>
-              <p className="text-sm leading-relaxed text-[#a3aca7]">
-                Whether your brief is fully locked or still taking shape, start with what you know. We&apos;ll help shape treatment, crew size, and shoot schedule from there.
-              </p>
-            </div>
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <Reveal className="space-y-4">
+            <span className="font-mono-tech text-xs font-semibold tracking-[0.2em] text-[#14f14c] uppercase">
+              A good story starts somewhere
+            </span>
+            <h2 className="font-display text-3xl font-bold text-[#f4f6f5]">
+              Tell us what you&apos;re making.
+            </h2>
+            <p className="text-sm leading-relaxed text-[#a3aca7]">
+              Whether the brief is locked or still taking shape, start with what you know.
+            </p>
+          </Reveal>
 
-            <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0b0e0c] p-6">
-              <div className="flex items-start gap-3">
-                <Film className="mt-0.5 h-4 w-4 text-[#14f14c]" />
-                <div>
-                  <div className="text-xs font-semibold text-[#f4f6f5]">Production Leadership</div>
-                  <div className="text-xs text-[#9aa39e]">
-                    Chaudhary (Founder) · Abhishek Mishra (Cinematographer)
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 text-[#14f14c]" />
-                <div>
-                  <div className="text-xs font-semibold text-[#f4f6f5]">Studio &amp; On-Location</div>
-                  <div className="text-xs text-[#9aa39e]">
-                    New Delhi NCR · Travelling Pan-India since 2021
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Calendar className="mt-0.5 h-4 w-4 text-[#14f14c]" />
-                <div>
-                  <div className="text-xs font-semibold text-[#f4f6f5]">Typical Response</div>
-                  <div className="text-xs text-[#9aa39e]">
-                    Within 24 hours with a tailored treatment outline
-                  </div>
-                </div>
-              </div>
-            </div>
-          </aside>
-
-          {/* Form */}
-          <div className="rounded-3xl border border-white/10 bg-[#0b0e0c] p-7 sm:p-10">
+          <Reveal delay={0.1} className="rounded-3xl border border-white/10 bg-[#0b0e0c] p-7 sm:p-10">
             {submitted ? (
               <div className="space-y-6 py-8 text-center">
                 <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#14f14c]/40 bg-[#14f14c]/15 text-[#14f14c]">
@@ -136,7 +106,7 @@ export function ContactPage() {
                     Thank you, {formData.fullName}.
                   </h2>
                   <p className="mx-auto max-w-md text-sm text-[#a3aca7]">
-                    Your enquiry for <strong className="text-[#f4f6f5]">{formData.projectType}</strong> has been logged for our team. We&apos;ll reach back at <strong className="text-[#f4f6f5]">{formData.email}</strong> shortly.
+                    We&apos;ve logged your <strong className="text-[#f4f6f5]">{formData.projectType}</strong> enquiry and will reply to <strong className="text-[#f4f6f5]">{formData.email}</strong> shortly.
                   </p>
                 </div>
                 <button
@@ -279,7 +249,7 @@ export function ContactPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, description: e.target.value })
                       }
-                      placeholder="Tell us about the story, location, deliverables, and what you have in mind."
+                      placeholder="Tell us about the story, audience, and what you have in mind."
                       className="w-full rounded-lg border border-white/15 bg-[#050606] px-4 py-2.5 text-sm text-[#f4f6f5] placeholder-[#6b7570] focus:border-[#14f14c] focus:outline-none"
                     />
                   </label>
@@ -315,7 +285,7 @@ export function ContactPage() {
                 </div>
               </form>
             )}
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

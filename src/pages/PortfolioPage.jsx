@@ -1,8 +1,16 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { portfolioProjects } from '../data/siteData';
 import { LightboxModal } from '../components/LightboxModal';
 import { CtaBanner } from '../components/CtaBanner';
+import {
+  CINEMA_EASE,
+  MaskLine,
+  Reveal,
+  LineDraw,
+  AnimatedTabs,
+} from '../components/MotionPrimitives';
 
 const categories = [
   'All Projects',
@@ -26,7 +34,6 @@ export function PortfolioPage() {
 
   return (
     <div className="pt-20">
-      {/* Intro */}
       <section className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pt-24">
         <div className="flex items-center gap-3">
           <span className="font-mono-tech text-xs font-semibold text-[#7c8781]">03</span>
@@ -36,47 +43,39 @@ export function PortfolioPage() {
         </div>
 
         <h1 className="font-display mt-5 max-w-4xl text-4xl font-bold leading-[1.0] text-[#f4f6f5] sm:text-6xl lg:text-7xl">
-          Our work speaks before we do.
+          <MaskLine>Our work speaks before we do.</MaskLine>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#a3aca7] sm:text-lg">
-          A curated visual range across corporate stories, commercial brand films, live exhibitions, creator productions, and episodic series.
-        </p>
-        <div className="mt-10 h-px w-full bg-white/10" />
+        <Reveal delay={0.16}>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#a3aca7] sm:text-lg">
+            Business stories, live events, commercial frames, and vertical cinema.
+          </p>
+        </Reveal>
+        <LineDraw className="mt-10" />
       </section>
 
-      {/* Filter Bar + Grid */}
       <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
-        <div
-          role="group"
-          aria-label="Filter projects by category"
-          className="mb-10 flex flex-wrap gap-2"
-        >
-          {categories.map((cat) => {
-            const active = activeCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setActiveCategory(cat)}
-                className={`rounded-md px-4 py-2 text-xs font-semibold tracking-wider transition-all cursor-pointer ${
-                  active
-                    ? 'bg-[#14f14c] text-[#050606] shadow-[0_0_20px_rgba(20,241,76,0.3)]'
-                    : 'border border-white/12 bg-white/[0.03] text-[#a3aca7] hover:border-white/30 hover:text-[#f4f6f5]'
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
+        <div className="mb-10">
+          <AnimatedTabs
+            tabs={categories}
+            activeTab={activeCategory}
+            onChange={setActiveCategory}
+            layoutId="portfolio-filter-pill"
+            ariaLabel="Filter projects by category"
+          />
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <motion.div layout className="grid gap-8 md:grid-cols-2">
           {filtered.map((item) => (
-            <article
+            <motion.article
+              layout
               key={item.id}
-              className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e0c] transition-all duration-300 hover:border-[#14f14c]/45"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.45, ease: CINEMA_EASE }}
+              whileHover={{ y: -4 }}
+              className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e0c] transition-colors duration-300 hover:border-[#14f14c]/45"
             >
               <button
                 type="button"
@@ -118,9 +117,9 @@ export function PortfolioPage() {
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       <CtaBanner />
